@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pondok Pesantren Darul Maqomah</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+background:#f4f6f8;
+}
+
+header{
+background:#0B7A43;
+color:white;
+text-align:center;
+padding:30px 15px;
+}
+
+.logo{
+width:100px;
+height:100px;
+border-radius:50%;
+background:white;
+padding:5px;
+margin-bottom:10px;
+}
+
+.hero{
+width:100%;
+max-width:900px;
+border-radius:15px;
+margin-top:15px;
+}
+
+.menu{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:12px;
+padding:15px;
+max-width:900px;
+margin:auto;
+}
+
+.kartu{
+background:white;
+padding:20px;
+border-radius:15px;
+text-align:center;
+box-shadow:0 3px 10px rgba(0,0,0,.1);
+cursor:pointer;
+transition:.3s;
+}
+
+.kartu:hover{
+transform:translateY(-5px);
+}
+
+.kartu h3{
+font-size:15px;
+margin-top:8px;
+color:#0B7A43;
+}
+
+.kartu span{
+font-size:30px;
+}
+
+.halaman{
+display:none;
+padding:20px;
+max-width:900px;
+margin:auto;
+}
+
+.aktif{
+display:block;
+}
+
+.card{
+background:white;
+padding:20px;
+border-radius:15px;
+box-shadow:0 3px 10px rgba(0,0,0,.1);
+}
+
+h2{
+margin-bottom:10px;
+color:#0B7A43;
+}
+
+ul li{
+margin-left:20px;
+margin-bottom:8px;
+}
+
+button{
+background:#0B7A43;
+color:white;
+border:none;
+padding:12px 18px;
+border-radius:10px;
+cursor:pointer;
+margin-top:10px;
+}
+
+input,textarea{
+width:100%;
+padding:12px;
+margin-top:10px;
+border:1px solid #ccc;
+border-radius:8px;
+}
+
+.galeri{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:10px;
+}
+
+.galeri img{
+width:100%;
+border-radius:10px;
+}
+
+footer{
+background:#06371f;
+color:white;
+text-align:center;
+padding:15px;
+margin-top:30px;
+}
+
+.wa{
+position:fixed;
+bottom:20px;
+right:20px;
+width:60px;
+height:60px;
+background:#25D366;
+border-radius:50%;
+display:flex;
+justify-content:center;
+align-items:center;
+font-size:30px;
+text-decoration:none;
+color:white;
+box-shadow:0 3px 10px rgba(0,0,0,.3);
+}
+
+@media(max-width:600px){
+
+.menu{
+grid-template-columns:1fr 1fr;
+}
+
+.kartu{
+padding:15px;
+}
+
+.kartu span{
+font-size:24px;
+}
+
+header h1{
+font-size:24px;
+}
+}
+</style>
+
+<script>
+
+function bukaHalaman(id){
+
+let semua=document.querySelectorAll('.halaman');
+
+semua.forEach(function(item){
+item.classList.remove('aktif');
+});
+
+document.getElementById(id).classList.add('aktif');
+
+window.scrollTo({
+top:0,
+behavior:'smooth'
+});
+
+}
+</script>
+
+</head>
+
+<body>
+
+<!-- BERANDA -->
+
+<div id="beranda" class="halaman aktif">
+
+<header>
+
+<img src="logo.jpg" class="logo">
+
+<h1>Pondok Pesantren Darul Maqomah</h1>
+
+<p>
+Dusun Sugeh, Malo, Kabupaten Bojonegoro
+</p>
+
+<img src="pondok.jpg" class="hero">
+
+</header>
+
+<div class="menu">
+
+<div class="kartu" onclick="bukaHalaman('tentang')">
+<span>🕌</span>
+<h3>Tentang</h3>
+</div>
+
+<div class="kartu" onclick="bukaHalaman('kegiatan')">
+<span>📖</span>
+<h3>Kegiatan</h3>
+</div>
+
+<div class="kartu" onclick="bukaHalaman('galeri')">
+<span>🖼️</span>
+<h3>Galeri</h3>
+</div>
+
+<div class="kartu" onclick="bukaHalaman('pendaftaran')">
+<span>📝</span>
+<h3>Pendaftaran</h3>
+</div>
+
+<div class="kartu" onclick="bukaHalaman('lokasi')">
+<span>📍</span>
+<h3>Lokasi</h3>
+</div>
+
+<div class="kartu" onclick="bukaHalaman('kontak')">
+<span>📞</span>
+<h3>Kontak</h3>
+</div>
+
+</div>
+
+</div>
+
+<!-- TENTANG -->
+
+<div id="tentang" class="halaman">
+
+<div class="card">
+
+<h2>Tentang Pondok</h2>
+
+<p>
+Pondok Pesantren Darul Maqomah adalah lembaga pendidikan Islam yang berfokus pada pembelajaran Al-Qur'an, kitab kuning, pembinaan akhlak, dan pengembangan karakter santri.
+</p>
+
+<br>
+
+<button onclick="bukaHalaman('beranda')">
+⬅ Kembali
+</button>
+
+</div>
+
+</div>
+
+<!-- KEGIATAN -->
+
+<div id="kegiatan" class="halaman">
+
+<div class="card">
+
+<h2>Kegiatan Pondok</h2>
+
+<ul>
+<li>Mengaji Al-Qur'an</li>
+<li>Mengaji Kitab Kuning</li>
+<li>Sholat Berjamaah</li>
+<li>Pembinaan Akhlak</li>
+<li>Muhadhoroh</li>
+<li>Dzikir dan Doa Bersama</li>
+</ul>
+
+<button onclick="bukaHalaman('beranda')">
+⬅ Kembali
+</button>
+
+</div>
+
+</div>
+
+<!-- GALERI -->
+
+<div id="galeri" class="halaman">
+
+<div class="card">
+
+<h2>Galeri Pondok</h2>
+
+<div class="galeri">
+
+<img src="ngaji.jpg">
+<img src="pondok.jpg">
+<img src="musyawarah.jpg">
+
+
+</div>
+
+<br>
+
+<button onclick="bukaHalaman('beranda')">
+⬅ Kembali
+</button>
+
+</div>
+
+</div>
+
+<!-- PENDAFTARAN -->
+
+<div id="pendaftaran" class="halaman">
+
+<div class="card">
+
+<h2>Formulir Pendaftaran Santri</h2>
+
+<input type="text" placeholder="Nama Lengkap">
+
+<input type="text" placeholder="Alamat">
+
+<input type="text" placeholder="Nomor WhatsApp">
+
+<input type="text" placeholder="Nama Orang Tua / Wali">
+
+<textarea rows="5" placeholder="Keterangan"></textarea>
+
+<button>
+Kirim Pendaftaran
+</button>
+
+<br>
+
+<button onclick="bukaHalaman('beranda')">
+⬅ Kembali
+</button>
+
+</div>
+
+</div>
+
+<!-- LOKASI -->
+
+<div id="lokasi" class="halaman">
+
+<div class="card">
+
+<h2>Lokasi Pondok</h2>
+
+<p>
+Pondok Pesantren Darul Maqomah (Ponpes Darul Maqomah)
+<br><br>
+VPVF+CV, Dusun Sugeh, Malo,
+Kec. Malo, Kabupaten Bojonegoro,
+Jawa Timur 62153
+</p>
+
+<button onclick="window.open('https://maps.app.goo.gl/Kp6GjsCQwmcwQL249')">
+📍 Buka Google Maps
+</button>
+
+<br>
+
+<button onclick="bukaHalaman('beranda')">
+⬅ Kembali
+</button>
+
+</div>
+
+</div>
+
+<!-- KONTAK -->
+
+<div id="kontak" class="halaman">
+
+<div class="card">
+
+<h2>Kontak Pondok</h2>
+
+<button onclick="window.open('https://wa.me/6285648830156')">
+📞 WhatsApp Pondok
+</button>
+
+<br><br>
+
+<button onclick="window.open('https://www.instagram.com/darul_maqomah1')">
+📷 Instagram Pondok
+</button>
+
+<br>
+
+<button onclick="bukaHalaman('beranda')">
+⬅ Kembali
+</button>
+
+</div>
+
+</div>
+
+<footer>
+
+<h3>Pondok Pesantren Darul Maqomah</h3>
+
+<p>Mencetak Generasi Qur'ani Berakhlakul Karimah</p>
+
+</footer>
+
+<a href="https://wa.me/6285648830156" class="wa" target="_blank">
+💬
+</a>
+
+</body>
+</html>
